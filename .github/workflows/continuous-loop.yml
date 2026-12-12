@@ -1232,6 +1232,12 @@ jobs:
           find . -type f -name 'autodl_budget*.json' -not -path './.git/*' -delete
           find . -type f -name '*.pyc'    -not -path './.git/*' -delete
           rm -rf .opencode .pytest_cache figures 2>/dev/null
+          # “描述进行了哪些修改”的评审/审查类 md 一律不入库
+          find . -type f -name '*.md' \( \
+            -name 'AUDIT*' -o -name '*_AUDIT*' -o -name 'DEEP_AUDIT*' -o \
+            -name 'REVIEW*' -o -name '*_REVIEW*' -o -name 'review_*' -o \
+            -name 'BUGFIX*' -o -name 'INDEPENDENT*' \
+          \) -not -path './.git/*' -delete
           true
 
       - name: Final commit and push
